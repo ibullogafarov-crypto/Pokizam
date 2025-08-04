@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <title>Pokiza ❤️</title>
+  <style>
+    body {
+      margin: 0;
+      background: #000000; /* Qora fon */
+      height: 100vh;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: Arial, sans-serif;
+      position: relative;
+    }
+
+    .container {
+      position: relative;
+      text-align: center;
+    }
+
+    .heart {
+      width: 200px;
+      height: 200px;
+      position: relative;
+      background: #8B0000; /* To'liq qon rangi */
+      transform: rotate(-45deg);
+      animation: beat 1.5s infinite;
+      margin: auto;
+      box-shadow: 0 0 25px rgba(255, 0, 0, 0.4);
+    }
+
+    .heart::before,
+    .heart::after {
+      content: "";
+      position: absolute;
+      border-radius: 50%;
+      width: 200px;
+      height: 200px;
+      background: #8B0000;
+    }
+
+    .heart::before { top: -100px; left: 0; }
+    .heart::after { left: 100px; top: 0; }
+
+    .heart-text {
+      transform: rotate(45deg);
+      color: white;
+      font-size: 18px;
+      font-weight: bold;
+      z-index: 2;
+      text-shadow: 1px 1px 3px black;
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%) rotate(45deg);
+    }
+
+    @keyframes beat {
+      0%, 100% { transform: scale(1) rotate(-45deg); }
+      25%, 75% { transform: scale(1.1) rotate(-45deg); }
+      50% { transform: scale(1.25) rotate(-45deg); }
+    }
+
+    .rain {
+      position: absolute;
+      top: -20px;
+      font-size: 16px;
+      color: red;
+      animation: fall 3s linear infinite;
+    }
+
+    @keyframes fall {
+      0% { transform: translateY(0); opacity: 1; }
+      100% { transform: translateY(100vh); opacity: 0; }
+    }
+
+    .typing-text {
+      position: absolute;
+      bottom: 180px; /* Yana 3 qat yuqoriga ko‘tarildi */
+      left: 20px;
+      color: #ffccd5;
+      font-size: 24px;
+      font-family: 'Segoe Script', 'Lucida Handwriting', cursive; /* Choʻziq shrifti */
+      font-weight: bold;
+      white-space: nowrap;
+      overflow: hidden;
+      border-right: 2px solid rgba(255,255,255,0.75);
+      animation: typing 5s steps(40, end), blink 0.75s step-end infinite;
+    }
+
+    @keyframes typing {
+      from { width: 0 }
+      to { width: 100% }
+    }
+
+    @keyframes blink {
+      from, to { border-color: transparent }
+      50% { border-color: rgba(255,255,255,0.75); }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="heart">
+      <div class="heart-text">Sen meni baxtim</div>
+    </div>
+  </div>
+
+  <div class="typing-text">Seni har kungidan koʻproq sevaman</div>
+
+  <script>
+    const createHeartRain = () => {
+      const count = 50;
+      for (let i = 0; i < count; i++) {
+        const drop = document.createElement("div");
+        drop.className = "rain";
+        drop.innerText = "❤️P";
+        drop.style.left = Math.random() * 100 + "vw";
+        drop.style.animationDelay = Math.random() * 3 + "s";
+        drop.style.fontSize = (Math.random() * 10 + 12) + "px";
+        document.body.appendChild(drop);
+      }
+    };
+    createHeartRain();
+  </script>
+</body>
+</html>
